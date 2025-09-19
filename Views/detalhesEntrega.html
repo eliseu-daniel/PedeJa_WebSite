@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes da Entrega</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <h2>Detalhes da Compra</h2>
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Informações do Pedido</h5>
+                <p class="fw-bold text-danger">Código de Confirmação: <span id="codigoConfirmacao">ABC123</span></p>
+
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Produto</th>
+                            <th>Quantidade</th>
+                        </tr>
+                    </thead>
+                    <tbody id="itensCompra">
+                        <tr>
+                            <td>Salgado de presunto</td>
+                            <td>2</td>
+                        </tr>
+                        <tr>
+                            <td>Suco de laranja</td>
+                            <td>1</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p class="fw-bold">Valor Total: <span id="valorTotal">R$ 100,00</span></p>
+
+                <button class="btn btn-success">Confirmar Entrega</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Supondo que você tenha uma função para obter os dados do pedido
+        function carregarDetalhes(pedidoId) {
+            // Lógica para buscar os detalhes do pedido
+            // Este é apenas um exemplo estático
+            document.getElementById("codigoConfirmacao").textContent = "ABC123"; //exemplo
+            document.getElementById("valorTotal").textContent = "R$ 100,00"; //exemplo
+        }
+
+        // Chama a função para carregar os detalhes ao carregar a página
+        const urlParams = new URLSearchParams(window.location.search);
+        const pedidoId = urlParams.get('pedido');
+        if (pedidoId) {
+            carregarDetalhes(pedidoId);
+        }
+    </script>
+</body>
+</html>

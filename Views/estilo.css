@@ -1,0 +1,11 @@
+.sidebar {
+    background-color: #343a40; 
+}
+
+.sidebar a {
+    color: #ffffff; 
+}
+
+.sidebar a:hover {
+    color: #f8f9fa; 
+}

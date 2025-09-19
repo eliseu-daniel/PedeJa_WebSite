@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho de Compras</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="estilo.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .card {
+            margin-bottom: 20px;
+        }
+        .card img {
+            height: 150px;
+            object-fit: cover;
+        }
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+        }
+        .quantity-controls button {
+            margin: 0 5px;
+        }
+        .quantity {
+            width: 50px;
+            text-align: center;
+        }
+        .sidebar {
+            background-color: #343a40;
+        }
+        .sidebar .nav-link {
+            color: #ffffff;
+        }
+        .sidebar .nav-link:hover {
+            color: #adb5bd;
+        }
+        .sidebar .nav-link.active {
+            color: #f8f9fa;
+            background-color: #495057;
+        }
+        .summary {
+            margin-top: 20px;
+            position: sticky;
+            bottom: 0;
+            background-color: white;
+            padding: 15px;
+            border-top: 1px solid #ddd;
+            width: 100%;
+        }
+        .total-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        @media (max-width: 768px) {
+            .sidebar {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <button id="toggleSidebar" class="btn btn-danger d-md-none" onclick="toggleSidebar()">
+                <i class="fa fa-bars"></i> Menu
+            </button>
+
+            <nav id="sidebar" class="col-md-2 d-none d-md-block bg-dark sidebar vh-100 d-flex flex-column">
+                <div class="sidebar-sticky flex-grow-1">
+                    <div class="text-center py-4">
+                        <a href="sistema.html"><h1 class="H1 text-white">Cantina</h1></a>
+                    </div>
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="menu.html">
+                                <i class="fa fa-list"></i> Cardápio
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="carrinho.html">
+                                <i class="fa fa-shopping-cart"></i> Carrinho
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="pedidos.html">
+                                <i class="fa fa-clipboard"></i> Pedidos
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="cadastroProduto.html">
+                                <i class="fa fa-chart-bar"></i> Cadastrar Produto
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="editarConta.html">
+                                <i class="fa fa-user"></i> Editar Conta
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="index.html">
+                                <i class="fa fa-sign-out-alt"></i> Sair
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <main role="main" class="col-md-9 ml-sm-auto col-lg-10 px-md-4 flex-grow-1">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2">Carrinho de Compras</h1>
+                </div>
+
+                <div class="container mt-5">
+                    <div id="cart-container"></div>
+                </div>
+
+                <div class="summary">
+                    <form action="resumoCompra.html" method="POST">
+                        <div class="d-flex justify-content-between">
+                            <h4 id="total" class="total-text">Total: R$ 0.00</h4>
+                            <input type="hidden" name="total" id="total-input" value="0.00">
+                            <button type="submit" class="btn btn-primary">Finalizar Compra</button>
+                        </div>
+                    </form>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.0.7/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+    <script src="../validated/carrinhoItens.js"></script>
+</body>
+</html>
